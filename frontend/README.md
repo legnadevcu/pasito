@@ -2,7 +2,7 @@
 
 Pasito es una app web que se usa desde el navegador como una web normal y que además se puede instalar como app (PWA). Sirve para **registrar metas, repartirlas en un calendario y hacerles seguimiento**, con rachas que motivan. La interfaz está en español.
 
-La **Etapa 1** ya está implementada: funciona para una sola persona con todos los datos guardados en el navegador, sin servidor ni cuentas.
+La **Etapa 1** ya está implementada: funciona para una sola persona con todos los datos guardados en el navegador, sin servidor ni cuentas. La **Etapa 2** agrega plantillas de metas para empezar más rápido.
 
 ## Qué hace (Etapa 1)
 
@@ -13,6 +13,10 @@ La **Etapa 1** ya está implementada: funciona para una sola persona con todos l
 - Tareas secundarias sueltas y recordatorios locales.
 - Rachas general y por meta, con días comodín.
 - Todo se guarda en el navegador (IndexedDB con Dexie) y se puede exportar e importar una copia de seguridad en JSON.
+
+## Plantillas de metas (Etapa 2)
+
+Al crear una meta nueva, el formulario ofrece plantillas con metas comunes: **Aprender React**, **Preparar un examen** y **Ordenar mi espacio**. Cada una trae actividades sugeridas con frecuencia y duración; al elegirla se completan el título, la relevancia, el plazo sugerido y la lista de actividades. Puedes editar cualquier campo, desmarcar actividades antes de crear la meta o editarlas después desde el detalle de la meta. Las plantillas viven en [`src/domain/templates.ts`](./src/domain/templates.ts).
 
 ## Instalación y comandos
 

@@ -2,6 +2,13 @@ import { useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { parseDeadlineInput, todayKey } from '../../domain/dates';
+import { describeRecurrence } from '../../domain/labels';
+import {
+  GOAL_TEMPLATES,
+  getGoalTemplate,
+  suggestedDeadline,
+  type GoalTemplate,
+} from '../../domain/templates';
 import type { GoalStatus, Relevance } from '../../domain/types';
 import { useAppStore } from '../../state/useAppStore';
 
@@ -17,7 +24,11 @@ export function GoalForm() {
   const [deadlineDate, setDeadlineDate] = useState(editing?.deadline ?? '');
   const [relativeText, setRelativeText] = useState('');
   const [status, setStatus] = useState<GoalStatus>(editing?.status ?? 'activa');
+  const [templateId, setTemplateId] = useState<string | null>(null);
+  const [acceptedActivityKeys, setAcceptedActivityKeys] = useState<string[]>([]);
   const [error, setError] = useState('');
+
+  const selectedTemplate = getGoalTemplate(templateId);
 
   if (id && !editing) {
     return (
@@ -29,6 +40,23 @@ export function GoalForm() {
       </div>
     );
   }
+
+  const selectTemplate = (template: GoalTemplate) => {
+    const start = startDate || todayKey();
+    setTemplateId(template.id);
+    setTitle(template.title);
+    setRelevance(template.relevance);
+    setRelativeText(template.deadlineText);
+    setDeadlineDate(suggestedDeadline(template, start) ?? '');
+    setAcceptedActivityKeys(template.activities.map((activity) => activity.key));
+    setError('');
+  };
+
+  const toggleTemplateActivity = (key: string) => {
+    setAcceptedActivityKeys((prev) =>
+      prev.includes(key) ? prev.filter((item) => item !== key) : [...prev, key],
+    );
+  };
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
@@ -72,7 +100,14 @@ export function GoalForm() {
       });
       navigate(`/goals/${editing.id}`);
     } else {
-      const created = await createGoal({ title: cleanTitle, relevance, startDate, deadline });
+      const templateSelection =
+        templateId && selectedTemplate
+          ? { templateId, acceptedActivityKeys }
+          : undefined;
+      const created = await createGoal(
+        { title: cleanTitle, relevance, startDate, deadline },
+        templateSelection,
+      );
       navigate(`/goals/${created.id}`);
     }
   };
@@ -90,6 +125,81 @@ export function GoalForm() {
       <h1 className="text-[28px] font-bold text-ink md:text-[32px]">
         {editing ? 'Editar meta' : 'Nueva meta'}
       </h1>
+
+      {!editing ? (
+        <section
+          aria-labelledby="plantillas-title"
+          className="space-y-3 rounded-2xl border border-border bg-surface p-5 shadow-soft"
+        >
+          <div>
+            <h2 id="plantillas-title" className="text-[17px] font-semibold text-ink">
+              Empezar desde una plantilla
+            </h2>
+            <p className="mt-1 text-[15px] text-muted">
+              Elige una meta sugerida para completar el formulario. Puedes editar todo antes de
+              crearla.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Plantillas de metas">
+            {GOAL_TEMPLATES.map((template) => {
+              const selected = templateId === template.id;
+              return (
+                <button
+                  key={template.id}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => selectTemplate(template)}
+                  className={`min-h-[44px] rounded-full border px-4 py-2 text-[15px] font-semibold transition-colors ${
+                    selected
+                      ? 'border-primary-dark bg-primary-light text-primary-dark'
+                      : 'border-border bg-surface text-ink hover:bg-primary-light/60'
+                  }`}
+                >
+                  {template.title}
+                </button>
+              );
+            })}
+          </div>
+
+          {selectedTemplate ? (
+            <div className="rounded-2xl bg-background p-4">
+              <fieldset>
+                <legend className="text-[15px] font-semibold text-ink">
+                  Actividades sugeridas
+                </legend>
+                <p className="text-[15px] text-muted">
+                  Se crearán junto con la meta. Puedes desmarcar las que no quieras y editarlas
+                  después.
+                </p>
+                <ul className="mt-2 space-y-1">
+                  {selectedTemplate.activities.map((activity) => {
+                    const checked = acceptedActivityKeys.includes(activity.key);
+                    return (
+                      <li key={activity.key}>
+                        <label className="flex min-h-[44px] cursor-pointer items-center gap-3 py-1 text-[15px] text-ink">
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            onChange={() => toggleTemplateActivity(activity.key)}
+                            className="h-5 w-5 shrink-0 accent-primary-dark"
+                          />
+                          <span>
+                            <span className="font-semibold">{activity.title}</span>
+                            <span className="text-muted">
+                              {' '}
+                              · {activity.durationMin} min · {describeRecurrence(activity.recurrence)}
+                            </span>
+                          </span>
+                        </label>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </fieldset>
+            </div>
+          ) : null}
+        </section>
+      ) : null}
 
       <form
         onSubmit={(event) => void submit(event)}
@@ -149,7 +259,10 @@ export function GoalForm() {
               type="date"
               value={deadlineDate}
               min={startDate}
-              onChange={(event) => setDeadlineDate(event.target.value)}
+              onChange={(event) => {
+                setDeadlineDate(event.target.value);
+                setRelativeText('');
+              }}
               className="mt-1 block min-h-[44px] w-full rounded-xl border border-border bg-background px-3 py-2 text-[17px] text-ink"
             />
           </label>

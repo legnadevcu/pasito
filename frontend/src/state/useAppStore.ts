@@ -2,6 +2,11 @@ import { create } from 'zustand';
 import { repository } from '../data/repository';
 import { backupSchema } from '../domain/schemas';
 import {
+  buildActivitiesFromTemplate,
+  getGoalTemplate,
+  type TemplateSelection,
+} from '../domain/templates';
+import {
   DEFAULT_SETTINGS,
   newId,
   type Activity,
@@ -27,7 +32,7 @@ interface AppState {
   logs: ActivityLog[];
   settings: Settings;
   init(): Promise<void>;
-  createGoal(input: NewGoalInput): Promise<Goal>;
+  createGoal(input: NewGoalInput, template?: TemplateSelection): Promise<Goal>;
   updateGoal(goal: Goal): Promise<void>;
   archiveGoal(id: string): Promise<void>;
   addActivity(input: NewActivityInput): Promise<Activity>;
@@ -68,15 +73,31 @@ export const useAppStore = create<AppState>()((set, get) => ({
     set({ goals, activities, tasks, logs, settings, ready: true });
   },
 
-  createGoal: async (input) => {
+  createGoal: async (input, templateSelection) => {
     const goal: Goal = {
       ...input,
       status: input.status ?? 'activa',
       id: newId(),
       createdAt: new Date().toISOString(),
     };
+    const template = templateSelection
+      ? getGoalTemplate(templateSelection.templateId)
+      : undefined;
+    const templateActivities = template
+      ? buildActivitiesFromTemplate(
+          template,
+          templateSelection?.acceptedActivityKeys ?? [],
+          goal,
+          goal.createdAt,
+        )
+      : [];
+
     await repository.saveGoal(goal);
-    set({ goals: [...get().goals, goal] });
+    await Promise.all(templateActivities.map((activity) => repository.saveActivity(activity)));
+    set({
+      goals: [...get().goals, goal],
+      activities: [...get().activities, ...templateActivities],
+    });
     return goal;
   },
 

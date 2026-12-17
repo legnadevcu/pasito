@@ -15,8 +15,8 @@ Lugar para dudas y decisiones que no están definidas en `Task.md`. Regla 9 de t
 - **Día con actividad movida:** la ocurrencia movida no cuenta como planificada en su día original y sí cuenta en el día destino (`movedTo`). Al completar u omitir en el día destino se guarda un `ActivityLog` adicional con la fecha destino; el log `movida` original se conserva.
 - **Hora local de fechas:** todas las fechas de calendario se guardan como `YYYY-MM-DD` y se construyen/interpretan como fecha local (`new Date(y, m - 1, d)`), sin horas ni zonas horarias.
 - **Despliegue:** la app está publicada en GitHub Pages (<https://legnadevcu.github.io/pasito/>, repo `legnadevcu/pasito`). El workflow `.github/workflows/deploy.yml` corre tests y build en cada push a `main` y publica `frontend/dist`; la base de Vite es `/pasito/` y se copia `index.html` a `404.html` como fallback de SPA.
+- **Plantillas (Etapa 2):** catálogo estático en `frontend/src/domain/templates.ts` con las tres metas de ejemplo de `Task.md` (Aprender React, Preparar un examen, Ordenar mi espacio). Cada plantilla sugiere relevancia, plazo relativo (se convierte con `parseDeadlineInput` desde la fecha de inicio) y actividades con frecuencia y duración. Al elegir una plantilla en “Nueva meta” se completan los campos del formulario y se muestran las actividades sugeridas con casillas para desmarcar las que no se quieran; las aceptadas se crean junto con la meta con `startDate`/`deadline` de la meta. El usuario puede editar el título, la relevancia, el plazo y las actividades después.
 
 ## Pendientes
 
-- Ninguno de la Etapa 1.
-- Alcance de las Etapas 2, 3 y 4 según `Task.md`.
+- Alcance de las Etapas 3 y 4 según `Task.md` (backend/usuarios y agente de IA + escritorio).

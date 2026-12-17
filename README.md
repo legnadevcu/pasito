@@ -2,7 +2,7 @@
 
 App web instalable (PWA) en español para **registrar metas, repartirlas en un calendario y hacerles seguimiento**, con rachas que motivan. En la **Etapa 1** funciona para una sola persona con todos los datos guardados en el navegador: sin servidor ni cuentas.
 
-La Etapa 1 está implementada en `frontend/` (Fases 0 a 8 completas) y publicada en **[legnadevcu.github.io/pasito](https://legnadevcu.github.io/pasito/)**.
+La **Etapa 1** está implementada en `frontend/` (Fases 0 a 8 completas) y publicada en **[legnadevcu.github.io/pasito](https://legnadevcu.github.io/pasito/)**. La **Etapa 2** (plantillas de metas) también está implementada.
 
 ## Documentación
 
@@ -60,7 +60,7 @@ Requisitos: Node.js LTS y npm (probado con Node 26 y npm 11).
 | Etapa | Alcance | Estado |
 | --- | --- | --- |
 | 1 | Una sola persona, datos en el navegador, PWA instalable, copia de seguridad JSON. | Implementada y publicada en GitHub Pages |
-| 2 | Plantillas de metas con actividades sugeridas. | Guía en `Task.md` |
+| 2 | Plantillas de metas con actividades sugeridas. | Implementada en `frontend/` |
 | 3 | Registro de usuarios, backend Fastify + PostgreSQL y sincronización. | Guía en `Task.md`; carpeta `backend/` reservada |
 | 4 | Agente de IA con función intermediaria en el servidor y versión de escritorio (Tauri/Electron). | Guía en `Task.md` |
 
