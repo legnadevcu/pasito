@@ -1,0 +1,24 @@
+# Dependencias
+node_modules/
+
+# Salida de build
+dist/
+dist-ssr/
+dev-dist/
+
+# Cobertura de tests
+coverage/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Editor / sistema
+.DS_Store
+.vscode/
+.idea/
