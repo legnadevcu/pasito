@@ -2,7 +2,7 @@
 
 App web instalable (PWA) en español para **registrar metas, repartirlas en un calendario y hacerles seguimiento**, con rachas que motivan. En la **Etapa 1** funciona para una sola persona con todos los datos guardados en el navegador: sin servidor ni cuentas.
 
-La Etapa 1 está implementada en `frontend/` (Fases 0 a 7 completas y Fase 8 configurada; la publicación en un hosting está pendiente de credenciales).
+La Etapa 1 está implementada en `frontend/` (Fases 0 a 8 completas) y publicada en **[legnadevcu.github.io/pasito](https://legnadevcu.github.io/pasito/)**.
 
 ## Documentación
 
@@ -59,7 +59,7 @@ Requisitos: Node.js LTS y npm (probado con Node 26 y npm 11).
 
 | Etapa | Alcance | Estado |
 | --- | --- | --- |
-| 1 | Una sola persona, datos en el navegador, PWA instalable, copia de seguridad JSON. | Implementada (publicación pendiente) |
+| 1 | Una sola persona, datos en el navegador, PWA instalable, copia de seguridad JSON. | Implementada y publicada en GitHub Pages |
 | 2 | Plantillas de metas con actividades sugeridas. | Guía en `Task.md` |
 | 3 | Registro de usuarios, backend Fastify + PostgreSQL y sincronización. | Guía en `Task.md`; carpeta `backend/` reservada |
 | 4 | Agente de IA con función intermediaria en el servidor y versión de escritorio (Tauri/Electron). | Guía en `Task.md` |
@@ -70,9 +70,10 @@ Cuentas de usuario, servidor, base de datos, sincronización entre dispositivos,
 
 ## Despliegue
 
-El build estático de `frontend/dist` se puede publicar en un hosting estático gratuito (GitHub Pages, Cloudflare Pages o Netlify), con fallback de SPA para que las rutas no den 404 al recargar. Ver los pasos en [`frontend/README.md`](./frontend/README.md#despliegue). La publicación real está pendiente de credenciales de la cuenta de hosting.
+La app está publicada en **GitHub Pages**: <https://legnadevcu.github.io/pasito/>.
+
+El despliegue es automático: el workflow [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) corre los tests y el build de `frontend/` en cada push a `main`, copia `index.html` a `404.html` como fallback de SPA y publica `frontend/dist` en GitHub Pages. La base de Vite es `/pasito/` (ver [`frontend/README.md`](./frontend/README.md#despliegue)).
 
 ## Próximos pasos
 
-- Publicar la Etapa 1 en un hosting estático y anotar la URL en el README.
 - Continuar con las etapas siguientes según `Task.md`.

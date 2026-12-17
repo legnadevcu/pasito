@@ -40,14 +40,13 @@ Requisitos: Node.js LTS y npm.
 
 ## Despliegue
 
-El build de `frontend/` es estático (`dist/`). Se puede publicar en GitHub Pages, Cloudflare Pages o Netlify:
+La app está publicada en GitHub Pages: **<https://legnadevcu.github.io/pasito/>** (repositorio [`legnadevcu/pasito`](https://github.com/legnadevcu/pasito)).
 
-1. Configurar el proyecto de hosting para ejecutar `npm install && npm run build` dentro de `frontend/`.
-2. Publicar la carpeta `frontend/dist` como salida.
-3. Asegurar el fallback de SPA a `index.html` para que rutas como `/goals` o `/calendar` no den 404 al recargar (el service worker ya usa `navigateFallback: 'index.html'`; en el hosting configurar la redirección al `index.html`).
-4. Si se publica en un subdirectorio (por ejemplo `usuario.github.io/pasito/`), ajustar la base de Vite en `vite.config.ts`.
+- La base de Vite es `/pasito/` (`frontend/vite.config.ts`) y el manifest PWA usa `start_url` y `scope` `/pasito/`.
+- El workflow [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) corre `npm ci`, `npm test` y `npm run build` en cada push a `main`, copia `dist/index.html` a `dist/404.html` como fallback de SPA (las rutas como `/pasito/goals` recargan la app) y publica `frontend/dist` con `actions/deploy-pages`.
+- En el repositorio, GitHub Pages está configurado con origen “GitHub Actions”.
 
-La publicación real todavía no se realizó porque requiere credenciales de la cuenta de hosting.
+Para publicar en otro hosting estático (Cloudflare Pages o Netlify): configurar el build con `npm install && npm run build` dentro de `frontend/`, publicar `frontend/dist`, agregar fallback de SPA a `index.html` y ajustar `base` en `vite.config.ts` si la URL final no queda bajo `/pasito/`.
 
 ## Referencias
 

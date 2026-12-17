@@ -40,7 +40,7 @@ Rama: `feat/etapa1-pasito`. Estrategia de entrega: `single-pr` local (sin push n
 - **T6** — Fase 5: Temporizador (bloque único y Pomodoro, pausa/reanudación, fin con sonido/notificación/“¿Terminaste?”, integración). Route: inline. Status: done.
 - **T7** — Fase 6: Progreso y rachas (pantalla, barras, días restantes, mensajes de ánimo). Route: inline. Status: done.
 - **T8** — Fase 7: Recordatorios, Ajustes, exportar/importar JSON con Zod, borrar todo con confirmación. Route: inline. Status: done.
-- **T9** — Fase 8: PWA, accesibilidad/contraste, estados vacíos, build y documentación de despliegue. Route: inline. Status: done (publicación real pendiente de credenciales de hosting).
+- **T9** — Fase 8: PWA, accesibilidad/contraste, estados vacíos, build y documentación de despliegue. Route: inline. Status: done (publicada en GitHub Pages: https://legnadevcu.github.io/pasito/).
 
 ## Log
 
@@ -48,3 +48,4 @@ Rama: `feat/etapa1-pasito`. Estrategia de entrega: `single-pr` local (sin push n
 - **L2** (2026-12-17): “si necesits algun periso te lo doy / cualquier permiso de algo azlo”
 - **L3** (2026-12-17): Implementadas Fases 0–8 en `frontend/` (app React + Vite + TS estricto, Tailwind, Router, Zustand, Dexie, date-fns es, Zod, vite-plugin-pwa, Vitest + RTL). Evidencia: `npx tsc --noEmit` OK; `npm test` 7 archivos / 30 tests OK; `npm run build` OK (PWA service worker + manifest generados); `npm run preview` responde 200 en `/`, `/goals`, `/manifest.webmanifest` e icono. Pendiente único: publicar en hosting estático (requiere credenciales del usuario).
 - **L4** (2026-12-17): Decisiones registradas en `NOTAS.md`: mes calendario para “en X meses”; comodín por semana según `weekStartsOn`; mejor racha derivada de logs; ocurrencia movida cuenta en día destino.
+- **L5** (2026-12-17): “has tu mism el repo”. Creado repositorio público `legnadevcu/pasito`, rama `main` empujada, GitHub Pages con origen GitHub Actions. Workflow `.github/workflows/deploy.yml` (tests + build + fallback `404.html` + deploy) ejecutado con éxito en el run 50168309112 (build 24s, deploy 11s). Base de Vite `/pasito/` y manifest con `start_url`/`scope` `/pasito/`; iconos de notificación con `import.meta.env.BASE_URL`. Verificado en vivo: `https://legnadevcu.github.io/pasito/` 200, manifest 200, `sw.js` 200, iconos 200, asset JS 200; `/pasito/goals` sirve el HTML de la app (404 de Pages con fallback SPA). READMEs, `NOTAS.md` y `Task.md` actualizados.

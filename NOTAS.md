@@ -14,9 +14,9 @@ Lugar para dudas y decisiones que no están definidas en `Task.md`. Regla 9 de t
 - **Mejor racha:** se deriva de los logs como el máximo histórico de la racha calculada; no existe un contador guardado aparte.
 - **Día con actividad movida:** la ocurrencia movida no cuenta como planificada en su día original y sí cuenta en el día destino (`movedTo`). Al completar u omitir en el día destino se guarda un `ActivityLog` adicional con la fecha destino; el log `movida` original se conserva.
 - **Hora local de fechas:** todas las fechas de calendario se guardan como `YYYY-MM-DD` y se construyen/interpretan como fecha local (`new Date(y, m - 1, d)`), sin horas ni zonas horarias.
-- **Despliegue:** la app queda lista para hosting estático (build en `frontend/dist`, service worker y fallback de SPA). La publicación real está pendiente porque requiere credenciales de la cuenta de hosting del usuario.
+- **Despliegue:** la app está publicada en GitHub Pages (<https://legnadevcu.github.io/pasito/>, repo `legnadevcu/pasito`). El workflow `.github/workflows/deploy.yml` corre tests y build en cada push a `main` y publica `frontend/dist`; la base de Vite es `/pasito/` y se copia `index.html` a `404.html` como fallback de SPA.
 
 ## Pendientes
 
-- Publicar en un hosting estático gratuito (GitHub Pages, Cloudflare Pages o Netlify) y actualizar el README con la URL definitiva.
+- Ninguno de la Etapa 1.
 - Alcance de las Etapas 2, 3 y 4 según `Task.md`.

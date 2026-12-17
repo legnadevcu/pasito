@@ -302,7 +302,7 @@ Cada fase termina con la app funcionando, tests pasando y un commit.
 - [x] Configurar vite-plugin-pwa para que la app sea instalable (manifest, iconos y service worker) sin quitarle su uso como web normal en el navegador. Comprobar que las rutas no den error 404 al recargar la página.
 - [x] Revisar accesibilidad, contraste y uso en teléfono.
 - [x] Estados vacíos amables (por ejemplo, “Aún no tienes metas. Crea la primera”).
-- [ ] Desplegar en un hosting estático gratuito y documentarlo en el README.
+- [x] Desplegar en un hosting estático gratuito y documentarlo en el README.
 
 **Listo cuando:** la app se puede usar desde su dirección web y también instalarse desde el navegador, las rutas funcionan al recargar y está publicada.
 
