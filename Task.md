@@ -228,80 +228,80 @@ Cada fase termina con la app funcionando, tests pasando y un commit.
 
 ### Fase 0: Base del proyecto
 
-- [ ] Crear el proyecto con Vite, React y TypeScript estricto. El nombre de la app es Pasito: usarlo en el título de la página, el README y el manifest.
-- [ ] Configurar Tailwind con los colores y la tipografía estilo iPhone (sección 4).
-- [ ] Configurar React Router, Zustand, date-fns (en español), Zod, Vitest y React Testing Library.
-- [ ] Crear la estructura de carpetas: `src/domain` (lógica pura), `src/data` (repositorio), `src/features`, `src/components`.
-- [ ] Crear `README.md` y `NOTAS.md`.
+- [x] Crear el proyecto con Vite, React y TypeScript estricto. El nombre de la app es Pasito: usarlo en el título de la página, el README y el manifest.
+- [x] Configurar Tailwind con los colores y la tipografía estilo iPhone (sección 4).
+- [x] Configurar React Router, Zustand, date-fns (en español), Zod, Vitest y React Testing Library.
+- [x] Crear la estructura de carpetas: `src/domain` (lógica pura), `src/data` (repositorio), `src/features`, `src/components`.
+- [x] Crear `README.md` y `NOTAS.md`.
 
 **Listo cuando:** `npm run dev`, `npm run build` y `npm test` funcionan.
 
 ### Fase 1: Dominio y datos
 
-- [ ] Definir los tipos de la sección 5.
-- [ ] Implementar `DataRepository` y `LocalRepository` con Dexie.
-- [ ] Implementar el cálculo de ocurrencias por recurrencia, incluyendo actividades movidas.
-- [ ] Implementar estados de ocurrencia, versión corta, progreso de meta y rachas con comodín.
-- [ ] Tests unitarios de todo lo anterior.
+- [x] Definir los tipos de la sección 5.
+- [x] Implementar `DataRepository` y `LocalRepository` con Dexie.
+- [x] Implementar el cálculo de ocurrencias por recurrencia, incluyendo actividades movidas.
+- [x] Implementar estados de ocurrencia, versión corta, progreso de meta y rachas con comodín.
+- [x] Tests unitarios de todo lo anterior.
 
 **Listo cuando:** los tests de dominio pasan y cubren los casos de la sección 6.
 
 ### Fase 2: Metas y actividades
 
-- [ ] Pantalla de lista de metas y formulario para crear, editar y archivar metas.
-- [ ] Detalle de meta con sus actividades y formulario de actividad (frecuencia y duración).
-- [ ] Conversión de “en X días, semanas o meses” a fecha límite.
+- [x] Pantalla de lista de metas y formulario para crear, editar y archivar metas.
+- [x] Detalle de meta con sus actividades y formulario de actividad (frecuencia y duración).
+- [x] Conversión de “en X días, semanas o meses” a fecha límite.
 
 **Listo cuando:** se puede crear una meta con actividades y los datos siguen ahí al recargar la página.
 
 ### Fase 3: Pantalla Hoy
 
-- [ ] Mostrar las ocurrencias de hoy y las tareas secundarias.
-- [ ] Marcar como hecha, omitir y mover a otro día.
-- [ ] Sección “Pendientes” con las tres opciones de la sección 6.
-- [ ] Botón “Versión corta” con la duración propuesta.
+- [x] Mostrar las ocurrencias de hoy y las tareas secundarias.
+- [x] Marcar como hecha, omitir y mover a otro día.
+- [x] Sección “Pendientes” con las tres opciones de la sección 6.
+- [x] Botón “Versión corta” con la duración propuesta.
 
 **Listo cuando:** se puede completar el flujo diario de una meta de principio a fin.
 
 ### Fase 4: Calendario
 
-- [ ] Vistas de día, semana y mes.
-- [ ] Detalle de un día y creación de tareas secundarias.
-- [ ] Colores por relevancia de la meta.
+- [x] Vistas de día, semana y mes.
+- [x] Detalle de un día y creación de tareas secundarias.
+- [x] Colores por relevancia de la meta.
 
 **Listo cuando:** las actividades de las metas aparecen en las fechas correctas y las tareas sueltas se pueden añadir.
 
 ### Fase 5: Temporizador
 
-- [ ] Pantalla del temporizador con modos bloque único y Pomodoro.
-- [ ] Cálculo por hora de inicio, pausa y reanudación.
-- [ ] Sonido, notificación y pregunta “¿Terminaste?” al final.
-- [ ] Integración con el botón de cada tarjeta y con la versión corta.
+- [x] Pantalla del temporizador con modos bloque único y Pomodoro.
+- [x] Cálculo por hora de inicio, pausa y reanudación.
+- [x] Sonido, notificación y pregunta “¿Terminaste?” al final.
+- [x] Integración con el botón de cada tarjeta y con la versión corta.
 
 **Listo cuando:** el tiempo es correcto aunque se cambie de pestaña y al terminar se registra el log.
 
 ### Fase 6: Progreso y rachas
 
-- [ ] Pantalla de progreso con racha general, mejor racha y racha por meta.
-- [ ] Barras de progreso de cada meta y días restantes.
-- [ ] Mensajes de ánimo cortos y animación suave al subir la racha.
+- [x] Pantalla de progreso con racha general, mejor racha y racha por meta.
+- [x] Barras de progreso de cada meta y días restantes.
+- [x] Mensajes de ánimo cortos y animación suave al subir la racha.
 
 **Listo cuando:** las rachas coinciden con los tests de dominio y se ven en las pantallas Hoy, Metas y Progreso.
 
 ### Fase 7: Recordatorios, ajustes y copia de seguridad
 
-- [ ] Notificaciones locales para actividades con hora.
-- [ ] Pantalla de ajustes (sección 7).
-- [ ] Exportar e importar JSON con validación Zod.
-- [ ] Borrar todos los datos con confirmación.
+- [x] Notificaciones locales para actividades con hora.
+- [x] Pantalla de ajustes (sección 7).
+- [x] Exportar e importar JSON con validación Zod.
+- [x] Borrar todos los datos con confirmación.
 
 **Listo cuando:** se puede exportar, borrar todo e importar y recuperar exactamente lo mismo.
 
 ### Fase 8: PWA, pulido y despliegue
 
-- [ ] Configurar vite-plugin-pwa para que la app sea instalable (manifest, iconos y service worker) sin quitarle su uso como web normal en el navegador. Comprobar que las rutas no den error 404 al recargar la página.
-- [ ] Revisar accesibilidad, contraste y uso en teléfono.
-- [ ] Estados vacíos amables (por ejemplo, “Aún no tienes metas. Crea la primera”).
+- [x] Configurar vite-plugin-pwa para que la app sea instalable (manifest, iconos y service worker) sin quitarle su uso como web normal en el navegador. Comprobar que las rutas no den error 404 al recargar la página.
+- [x] Revisar accesibilidad, contraste y uso en teléfono.
+- [x] Estados vacíos amables (por ejemplo, “Aún no tienes metas. Crea la primera”).
 - [ ] Desplegar en un hosting estático gratuito y documentarlo en el README.
 
 **Listo cuando:** la app se puede usar desde su dirección web y también instalarse desde el navegador, las rutas funcionan al recargar y está publicada.
