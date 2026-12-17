@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig({
+  base: '/pasito/',
   plugins: [
     react(),
     VitePWA({
@@ -14,7 +15,8 @@ export default defineConfig({
         short_name: 'Pasito',
         description: 'Metas, calendario y rachas.',
         lang: 'es',
-        start_url: '/',
+        start_url: '/pasito/',
+        scope: '/pasito/',
         display: 'standalone',
         theme_color: '#4F9D8F',
         background_color: '#FAF7F2',

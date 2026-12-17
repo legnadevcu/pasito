@@ -38,7 +38,10 @@ export function useReminders(): void {
         let changed = false;
         const notify = (key: string, body: string) => {
           if (notified[key]) return;
-          new Notification('Pasito', { body, icon: '/icons/icon-192.png' });
+          new Notification('Pasito', {
+            body,
+            icon: `${import.meta.env.BASE_URL}icons/icon-192.png`,
+          });
           notified[key] = true;
           changed = true;
         };

@@ -27,7 +27,10 @@ export function playBeep(): void {
 export function notifyTimer(body: string): void {
   try {
     if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
-      new Notification('Pasito', { body, icon: '/icons/icon-192.png' });
+      new Notification('Pasito', {
+        body,
+        icon: `${import.meta.env.BASE_URL}icons/icon-192.png`,
+      });
     }
   } catch {
     // Sin notificaciones disponibles: se ignora.
